@@ -1,3 +1,24 @@
 <resources>
-    <string name="app_name">Planify_Day</string>
+    <string name="app_name">Mi Día</string>
+    <string name="saludo_usuario">¡Hola, Zoe!</string>
+    <string name="subtitulo_resumen">Tienes 8 tareas pendientes hoy. ¡Vamos a organizar tu día!</string>
+    <string name="etiqueta_proxima_actividad">Próxima actividad · 10:00 - 14:00</string>
+    <string name="titulo_proxima_actividad">Diseñar pantallas de la app</string>
+    <string name="btn_completar">Completar</string>
+    <string name="titulo_resumen_actividades">Resumen de actividades</string>
+    <string name="titulo_momento_dia">Momento del día</string>
+    <string name="titulo_agenda_diaria">Agenda diaria</string>
+    <string name="tarea_1">09:00 AM - Revisar notas de clase</string>
+    <string name="tarea_2">10:00 AM - Diseñar pantallas de la app</string>
+    <string name="tarea_3">02:00 PM - Probar el layout en el emulador</string>
+
+    <resources>
+        <string-array name="momentos_dia">
+            <item>Todo el día</item>
+            <item>Mañana</item>
+            <item>Tarde</item>
+            <item>Noche</item>
+        </string-array>
+    </resources>
+
 </resources>
