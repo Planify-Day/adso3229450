@@ -1,150 +1,128 @@
+
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activity_calendario">
+    android:padding="25dp"
+    android:orientation="vertical"
+    android:background="#F9F3F6"
+    tools:context=".controller.Calendario">
 
-    <LinearLayout
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/calendar_bg"
-        android:orientation="vertical"
-        android:padding="15dp">
+        android:text="MI CALENDARIO"
+        android:gravity="center"
+        android:textSize="25sp"
+        android:fontFamily="sans-serif-black"
+        android:textColor="#EFA6C4"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="35dp"
+        android:padding="15dp"
+        android:gravity="center"
+        android:text="DICIEMBRE 2026"
+        android:textSize="22sp"
+        android:fontFamily="sans-serif-black"
+        android:textColor="#FFFFFF"
+        android:background="#EFA6C4"/>
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="7"
+        android:layout_marginTop="20dp">
 
         <TextView
-            android:id="@+id/tvTituloApp"
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:fontFamily="sans-serif-black"
-            android:gravity="center"
-            android:text="@string/title_planify_day"
-            android:textColor="@color/screen_bg"
-            android:textSize="30sp" />
+            android:text="L"
+            style="@style/CalendarDay"/>
 
         <TextView
-            android:id="@+id/tvMesAno"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:background="@color/purple_header_bg"
-            android:gravity="center"
-            android:text="Abril 2025"
-            android:textColor="@color/text_main"
-            android:textSize="25sp"
-            android:textStyle="bold" />
+            android:text="M"
+            style="@style/CalendarDay"/>
 
         <TextView
-            android:id="@+id/tvDiasSemana"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="15dp"
-            android:gravity="center"
-            android:text="Dom    Lun    Mar    Mie    Jue    Vie    Sab"
-            android:textColor="@color/screen_bg"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:text="M"
+            style="@style/CalendarDay"/>
 
         <TextView
-            android:id="@+id/tvDiasMes"
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:fontFamily="monospace"
-            android:gravity="center"
-            android:text="       1    2    3    4    5\n\n 6    7    8    9   10   11   12\n\n13   14   15   16   17   18   19\n\n20   21   22   23   24   25   26\n\n27   28   29   30"
-            android:textColor="@color/text_main"
-            android:textSize="17sp" />
+            android:text="J"
+            style="@style/CalendarDay"/>
 
         <TextView
-            android:id="@+id/tvTituloActividades"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:gravity="center_vertical"
-            android:text="Actividades del 10 de Abril"
-            android:textColor="@color/screen_bg"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:text="V"
+            style="@style/CalendarDay"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="85dp"
-            android:background="@color/white"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        <TextView
+            android:text="S"
+            style="@style/CalendarDay"/>
 
-            <TextView
-                android:id="@+id/tvHoraActividad1"
-                android:layout_width="80dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="09:00 AM"
-                android:textColor="@color/screen_bg"
-                android:textStyle="bold" />
+        <TextView
+            android:text="D"
+            style="@style/CalendarDay"/>
 
-            <TextView
-                android:id="@+id/tvDetalleActividad1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Estudiar\nAvanzar en mis actividades"
-                android:textColor="@color/text_main"
-                android:textSize="16sp" />
+        <TextView android:text="" style="@style/CalendarDay"/>
+        <TextView android:text="" style="@style/CalendarDay"/>
+        <TextView android:text="1" style="@style/CalendarDay"/>
+        <TextView android:text="2" style="@style/CalendarDay"/>
+        <TextView android:text="3" style="@style/CalendarDay"/>
+        <TextView android:text="4" style="@style/CalendarDay"/>
+        <TextView android:text="5" style="@style/CalendarDay"/>
 
-        </LinearLayout>
+        <TextView android:text="6" style="@style/CalendarDay"/>
+        <TextView android:text="7" style="@style/CalendarDay"/>
+        <TextView android:text="8" style="@style/CalendarDay"/>
+        <TextView android:text="9" style="@style/CalendarDay"/>
+        <TextView android:text="10" style="@style/CalendarDay"/>
+        <TextView android:text="11" style="@style/CalendarDay"/>
+        <TextView android:text="12" style="@style/CalendarDay"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="85dp"
-            android:layout_marginTop="10dp"
-            android:background="@color/white"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        <TextView android:text="13" style="@style/CalendarDay"/>
+        <TextView android:text="14" style="@style/CalendarDay"/>
+        <TextView android:text="15" style="@style/CalendarDay"/>
+        <TextView android:text="16" style="@style/CalendarDay"/>
+        <TextView android:text="17" style="@style/CalendarDay"/>
+        <TextView android:text="18" style="@style/CalendarDay"/>
+        <TextView android:text="19" style="@style/CalendarDay"/>
 
-            <TextView
-                android:id="@+id/tvHoraActividad2"
-                android:layout_width="80dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="11:00 AM"
-                android:textColor="@color/screen_bg"
-                android:textStyle="bold" />
+        <TextView android:text="20" style="@style/CalendarDay"/>
+        <TextView android:text="21" style="@style/CalendarDay"/>
+        <TextView android:text="22" style="@style/CalendarDay"/>
+        <TextView android:text="23" style="@style/CalendarDay"/>
+        <TextView android:text="24" style="@style/CalendarDay"/>
+        <TextView android:text="25" style="@style/CalendarDay"/>
+        <TextView android:text="26" style="@style/CalendarDay"/>
 
-            <TextView
-                android:id="@+id/tvDetalleActividad2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Trabajar\nRealizar tareas pendientes"
-                android:textColor="@color/text_main"
-                android:textSize="16sp" />
+        <TextView android:text="27" style="@style/CalendarDay"/>
+        <TextView android:text="28" style="@style/CalendarDay"/>
+        <TextView android:text="29" style="@style/CalendarDay"/>
+        <TextView android:text="30" style="@style/CalendarDay"/>
+        <TextView android:text="31" style="@style/CalendarDay"/>
 
-        </LinearLayout>
+    </GridLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="85dp"
-            android:layout_marginTop="10dp"
-            android:background="@color/white"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:text="ACTIVIDADES PROGRAMADAS"
+        android:textSize="20sp"
+        android:fontFamily="sans-serif-black"
+        android:textColor="#713B58"/>
 
-            <TextView
-                android:id="@+id/tvHoraActividad3"
-                android:layout_width="80dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="01:00 PM"
-                android:textColor="@color/screen_bg"
-                android:textStyle="bold" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:padding="15dp"
+        android:background="#F8DCE8"
+        android:text="06:00 AM - Gimnasio\n08:00 AM - Desayuno\n10:00 AM - Estudiar"
+        android:textSize="17sp"
+        android:textColor="#713B58"
+        android:lineSpacingExtra="12dp"/>
 
-            <TextView
-                android:id="@+id/tvDetalleActividad3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Almuerzo\nTiempo de descanso"
-                android:textColor="@color/text_main"
-                android:textSize="16sp" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-</ScrollView>
+</LinearLayout>
