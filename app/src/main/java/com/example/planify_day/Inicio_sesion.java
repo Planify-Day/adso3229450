@@ -1,49 +1,84 @@
-
 package com.example.planify_day;
 
 import android.content.Intent;
+import android.database.Cursor;
 import android.os.Bundle;
-import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.planify_day.controller.Controller_calendario;
 import com.example.planify_day.databinding.ActivityInicioSesionBinding;
+import com.example.planify_day.model.Manager;
 
 public class Inicio_sesion extends AppCompatActivity {
 
-    // paso 1 declaro la variable binding
     private ActivityInicioSesionBinding binding;
+    private Manager manager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // paso 2 asigno
         binding = ActivityInicioSesionBinding.inflate(getLayoutInflater());
-
         setContentView(binding.getRoot());
 
-        // BOTON INICIAR SESION
-        binding.btnIniciarSesion.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        manager = new Manager(this);
 
-                // Aqui se conectara con la pagina principal
+        binding.btnIniciarSesion.setOnClickListener(v -> {
 
+            String usuario = binding.edtCorreoUsuario.getText().toString().trim();
+            String contrasena = binding.edtContrasena.getText().toString().trim();
+
+            if (usuario.isEmpty() || contrasena.isEmpty()) {
+
+                Toast.makeText(Inicio_sesion.this,
+                        "Complete todos los campos",
+                        Toast.LENGTH_SHORT).show();
+
+            } else {
+
+                Cursor resultado = manager.validarUsuario(usuario, contrasena);
+
+                if (resultado.moveToFirst()) {
+
+                    String nombre = resultado.getString(0);
+
+                    resultado.close();
+
+                    Toast.makeText(Inicio_sesion.this,
+                            "Bienvenido",
+                            Toast.LENGTH_SHORT).show();
+
+                    Intent irSiguiente = new Intent(
+                            Inicio_sesion.this,
+                            Controller_calendario.class
+                    );
+
+                    irSiguiente.putExtra("nombreUsuario", nombre);
+
+                    startActivity(irSiguiente);
+                    finish();
+
+                } else {
+
+                    resultado.close();
+
+                    Toast.makeText(Inicio_sesion.this,
+                            "Usuario o contraseña incorrectos",
+                            Toast.LENGTH_SHORT).show();
+                }
             }
-
         });
 
-        // TEXTO REGISTRARSE
-        binding.txtRegistrarse.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        binding.txtRegistrarse.setOnClickListener(v -> {
 
-                Intent irSiguiente = new Intent(Inicio_sesion.this, Registrarse.class);
-                startActivity(irSiguiente);
+            Intent irSiguiente = new Intent(
+                    Inicio_sesion.this,
+                    Registrarse.class
+            );
 
-            }
+            startActivity(irSiguiente);
         });
-
     }
 }

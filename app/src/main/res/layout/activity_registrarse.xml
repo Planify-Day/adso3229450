@@ -7,18 +7,18 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
-    android:background="#F8F5FF"
+    android:background="@color/fondo"
     tools:context=".Registrarse">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="REGISTRO"
+        android:text="¡REGISTRATE Y DISFRUTA!"
         android:layout_gravity="center"
         android:layout_marginTop="20dp"
         android:textSize="28sp"
         android:fontFamily="sans-serif-black"
-        android:textColor="@color/morado"/>
+        android:textColor="@color/azul_principal" />
 
     <ImageView
         android:id="@+id/imgLogo"
@@ -28,7 +28,7 @@
         android:layout_marginTop="20dp"
         android:contentDescription="Logo de Planify Day"
         android:scaleType="fitCenter"
-        android:src="@drawable/logotipo" />
+        android:src="@drawable/logo" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -37,7 +37,7 @@
         android:layout_gravity="center"
         android:layout_marginTop="10dp"
         android:textSize="16sp"
-        android:textColor="@color/morado"/>
+        android:textColor="@color/texto_secundario" />
 
     <EditText
         android:id="@+id/edtNombre"
@@ -45,7 +45,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="30dp"
         android:hint="Ingrese su nombre completo"
-        android:inputType="textPersonName"/>
+        android:inputType="textPersonName"
+        android:textColor="@color/azul_principal"
+        android:textColorHint="@color/texto_secundario"
+        android:backgroundTint="@color/turquesa" />
 
     <EditText
         android:id="@+id/edtCorreo"
@@ -53,7 +56,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:hint="Ingrese su correo electrónico"
-        android:inputType="textEmailAddress"/>
+        android:inputType="textEmailAddress"
+        android:textColor="@color/azul_principal"
+        android:textColorHint="@color/texto_secundario"
+        android:backgroundTint="@color/turquesa" />
 
     <EditText
         android:id="@+id/edtUsuario"
@@ -61,7 +67,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:hint="Ingrese un nombre de usuario"
-        android:inputType="text"/>
+        android:inputType="text"
+        android:textColor="@color/azul_principal"
+        android:textColorHint="@color/texto_secundario"
+        android:backgroundTint="@color/turquesa" />
 
     <EditText
         android:id="@+id/edtContrasena"
@@ -69,7 +78,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:hint="Ingrese su contraseña"
-        android:inputType="textPassword"/>
+        android:inputType="textPassword"
+        android:textColor="@color/azul_principal"
+        android:textColorHint="@color/texto_secundario"
+        android:backgroundTint="@color/turquesa" />
 
     <EditText
         android:id="@+id/edtConfirmarContrasena"
@@ -77,16 +89,20 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:hint="Confirme su contraseña"
-        android:inputType="textPassword"/>
+        android:inputType="textPassword"
+        android:textColor="@color/azul_principal"
+        android:textColorHint="@color/texto_secundario"
+        android:backgroundTint="@color/turquesa" />
 
     <Button
         android:id="@+id/btnRegistrar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="30dp"
-        android:backgroundTint="@color/morado"
+        android:backgroundTint="@color/azul_principal"
         android:text="Registrarse"
-        android:textSize="18sp"/>
+        android:textColor="@color/white"
+        android:textSize="18sp" />
 
     <TextView
         android:id="@+id/txtIniciarSesion"
@@ -96,6 +112,6 @@
         android:layout_marginTop="20dp"
         android:text="¿Ya tienes cuenta? Inicia sesión"
         android:textSize="15sp"
-        android:textColor="@color/morado"/>
+        android:textColor="@color/azul_secundario" />
 
 </LinearLayout>

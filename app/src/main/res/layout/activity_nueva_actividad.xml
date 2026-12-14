@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fillViewport="true"
+    tools:context=".controller.Nueva_actividad">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="25dp">
+
+        <!-- TITULO -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nueva actividad"
+            android:textColor="@color/azul_principal"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Organiza una nueva tarea para tu día"
+            android:textColor="@color/texto_secundario"
+            android:textSize="14sp" />
+
+        <!-- FECHA SELECCIONADA -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:text="Fecha de la actividad"
+            android:textColor="@color/azul_principal"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/txtFechaActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@color/tarjeta"
+            android:padding="15dp"
+            android:text="Fecha seleccionada"
+            android:textColor="@color/azul_principal"
+            android:textSize="16sp" />
+
+        <!-- NOMBRE -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Nombre de la actividad"
+            android:textColor="@color/azul_principal"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtNombreActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ej. Estudiar programación"
+            android:inputType="textCapSentences"
+            android:textColor="@color/azul_principal"
+            android:textColorHint="@color/texto_secundario"
+            android:backgroundTint="@color/turquesa" />
+
+        <!-- DESCRIPCION -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Descripción"
+            android:textColor="@color/azul_principal"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtDescripcionActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Describe tu actividad"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="2"
+            android:gravity="top"
+            android:textColor="@color/azul_principal"
+            android:textColorHint="@color/texto_secundario"
+            android:backgroundTint="@color/turquesa" />
+
+        <!-- MOMENTO DEL DIA -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Momento del día"
+            android:textColor="@color/azul_principal"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spMomentoActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:entries="@array/momentos_dia"
+            android:backgroundTint="@color/turquesa" />
+
+        <!-- HORA -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Hora de la actividad"
+            android:textColor="@color/azul_principal"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtHoraActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ej. 08:00"
+            android:inputType="time"
+            android:textColor="@color/azul_principal"
+            android:textColorHint="@color/texto_secundario"
+            android:backgroundTint="@color/turquesa" />
+
+        <!-- BOTON GUARDAR -->
+
+        <Button
+            android:id="@+id/btnGuardarActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:backgroundTint="@color/azul_principal"
+            android:text="Guardar actividad"
+            android:textColor="@color/white" />
+
+        <!-- BOTON CANCELAR -->
+
+        <Button
+            android:id="@+id/btnCancelarActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/turquesa"
+            android:text="Cancelar"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+
+</ScrollView>

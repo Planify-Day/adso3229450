@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Planify_Day</string>
+
+
+
+    <string-array name="momentos_dia">
+        <item>Seleccione un momento</item>
+        <item>Mañana</item>
+        <item>Tarde</item>
+        <item>Noche</item>
+    </string-array>
+
 </resources>
