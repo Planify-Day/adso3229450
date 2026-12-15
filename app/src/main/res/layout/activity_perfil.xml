@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:id="@+id/main"
+    android:background="#F4F7F6"
     android:padding="16dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -17,10 +18,9 @@
         android:text="@string/planify_day_mi_perfil"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="#1E293B"
+        android:textColor="#183B4E"
         android:gravity="center"
         android:layout_marginBottom="12dp"/>
-
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -29,26 +29,15 @@
         android:layout_marginBottom="24dp">
 
         <Button
-            android:id="@+id/btnIrAsistente"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/asistente_ia"
-            android:layout_marginEnd="6dp"
-            android:backgroundTint="#3B82F6"
-            android:textColor="#FFFFFF"/>
-
-        <Button
             android:id="@+id/btnIrTareas"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/mis_tareas"
             android:layout_marginStart="6dp"
-            android:backgroundTint="#64748B"
+            android:backgroundTint="#275D68"
             android:textColor="#FFFFFF"/>
     </LinearLayout>
-
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -59,7 +48,6 @@
         android:gravity="center"
         android:layout_marginBottom="16dp">
 
-
         <TextView
             android:layout_width="70dp"
             android:layout_height="70dp"
@@ -67,7 +55,7 @@
             android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:background="#3B82F6"
+            android:background="#183B4E"
             android:gravity="center"
             android:layout_marginBottom="12dp"/>
 
@@ -78,7 +66,7 @@
             android:text="@string/juan_manuel"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="#0F172A"
+            android:textColor="#183B4E"
             android:layout_marginBottom="4dp"/>
 
         <TextView
@@ -87,9 +75,8 @@
             android:layout_height="wrap_content"
             android:text="@string/aprendiz_adso_sena_edu_co"
             android:textSize="14sp"
-            android:textColor="#64748B"/>
+            android:textColor="#275D68"/>
     </LinearLayout>
-
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -105,7 +92,7 @@
             android:text="@string/configuraci_n"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#1E293B"
+            android:textColor="#183B4E"
             android:layout_marginBottom="12dp"/>
 
         <Button
@@ -113,8 +100,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/activar_notificaciones"
-            android:backgroundTint="#E2E8F0"
-            android:textColor="#1E293B"
+            android:backgroundTint="#275D68"
+            android:textColor="#FFFFFF"
             android:layout_marginBottom="8dp"/>
 
         <Button
@@ -122,17 +109,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/cambiar_tema_oscuro_claro"
-            android:backgroundTint="#E2E8F0"
-            android:textColor="#1E293B"/>
+            android:backgroundTint="#48A6A6"
+            android:textColor="#FFFFFF"/>
     </LinearLayout>
-
 
     <Button
         android:id="@+id/btnGuardarPerfil"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/guardar_cambios"
-        android:backgroundTint="#10B981"
+        android:backgroundTint="#183B4E"
         android:textColor="#FFFFFF"
         android:padding="12dp"/>
 </LinearLayout>
