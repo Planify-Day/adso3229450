@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- COLORES BASICOS -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- PALETA PLANIFY DAY -->
+    <color name="azul_principal">#183B4E</color>
+    <color name="azul_secundario">#275D68</color>
+    <color name="turquesa">#48A6A6</color>
+    <color name="fondo">#F4F7F6</color>
+    <color name="tarjeta">#B8DCDC</color>
+    <color name="texto_secundario">#607D83</color>
+
+    <!-- COLOR UTILIZADO EN LA INTERFAZ DE JUANMA -->
+    <color name="nnn">#1E293B</color>
+
 </resources>

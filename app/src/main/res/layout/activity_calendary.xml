@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fillViewport="true"
+    tools:context=".controller.Calendary">
+
+    <LinearLayout
+        android:id="@+id/mainCalendario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="20dp">
+
+        <!-- TITULO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="MI CALENDARIO"
+            android:textSize="25sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="@color/azul_principal" />
+
+        <!-- NAVEGACION ENTRE MESES -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:background="@color/azul_principal"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnMesAnterior"
+                android:layout_width="55dp"
+                android:layout_height="wrap_content"
+                android:text="‹"
+                android:textSize="24sp"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/azul_principal" />
+
+            <TextView
+                android:id="@+id/txtMes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="15dp"
+                android:gravity="center"
+                android:text="DICIEMBRE 2026"
+                android:textSize="20sp"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btnMesSiguiente"
+                android:layout_width="55dp"
+                android:layout_height="wrap_content"
+                android:text="›"
+                android:textSize="24sp"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/azul_principal" />
+
+        </LinearLayout>
+
+        <!-- DIAS DEL CALENDARIO -->
+        <GridLayout
+            android:id="@+id/gridCalendario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:columnCount="7"
+            android:alignmentMode="alignBounds"
+            android:useDefaultMargins="false">
+
+            <!-- DIAS DE LA SEMANA -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:text="L"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:text="M"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:text="M"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:text="J"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:text="V"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:text="S"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:text="D"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <!-- ESPACIO INICIAL -->
+            <TextView
+                android:id="@+id/espacioInicial"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1" />
+
+            <!-- DIAS DEL MES -->
+            <TextView android:id="@+id/dia01" style="@style/DiaCalendario" android:text="1" />
+            <TextView android:id="@+id/dia02" style="@style/DiaCalendario" android:text="2" />
+            <TextView android:id="@+id/dia03" style="@style/DiaCalendario" android:text="3" />
+            <TextView android:id="@+id/dia04" style="@style/DiaCalendario" android:text="4" />
+            <TextView android:id="@+id/dia05" style="@style/DiaCalendario" android:text="5" />
+            <TextView android:id="@+id/dia06" style="@style/DiaCalendario" android:text="6" />
+            <TextView android:id="@+id/dia07" style="@style/DiaCalendario" android:text="7" />
+            <TextView android:id="@+id/dia08" style="@style/DiaCalendario" android:text="8" />
+            <TextView android:id="@+id/dia09" style="@style/DiaCalendario" android:text="9" />
+            <TextView android:id="@+id/dia10" style="@style/DiaCalendario" android:text="10" />
+            <TextView android:id="@+id/dia11" style="@style/DiaCalendario" android:text="11" />
+            <TextView android:id="@+id/dia12" style="@style/DiaCalendario" android:text="12" />
+            <TextView android:id="@+id/dia13" style="@style/DiaCalendario" android:text="13" />
+            <TextView android:id="@+id/dia14" style="@style/DiaCalendario" android:text="14" />
+            <TextView android:id="@+id/dia15" style="@style/DiaCalendario" android:text="15" />
+            <TextView android:id="@+id/dia16" style="@style/DiaCalendario" android:text="16" />
+            <TextView android:id="@+id/dia17" style="@style/DiaCalendario" android:text="17" />
+            <TextView android:id="@+id/dia18" style="@style/DiaCalendario" android:text="18" />
+            <TextView android:id="@+id/dia19" style="@style/DiaCalendario" android:text="19" />
+            <TextView android:id="@+id/dia20" style="@style/DiaCalendario" android:text="20" />
+            <TextView android:id="@+id/dia21" style="@style/DiaCalendario" android:text="21" />
+            <TextView android:id="@+id/dia22" style="@style/DiaCalendario" android:text="22" />
+            <TextView android:id="@+id/dia23" style="@style/DiaCalendario" android:text="23" />
+            <TextView android:id="@+id/dia24" style="@style/DiaCalendario" android:text="24" />
+            <TextView android:id="@+id/dia25" style="@style/DiaCalendario" android:text="25" />
+            <TextView android:id="@+id/dia26" style="@style/DiaCalendario" android:text="26" />
+            <TextView android:id="@+id/dia27" style="@style/DiaCalendario" android:text="27" />
+            <TextView android:id="@+id/dia28" style="@style/DiaCalendario" android:text="28" />
+            <TextView android:id="@+id/dia29" style="@style/DiaCalendario" android:text="29" />
+            <TextView android:id="@+id/dia30" style="@style/DiaCalendario" android:text="30" />
+            <TextView android:id="@+id/dia31" style="@style/DiaCalendario" android:text="31" />
+
+        </GridLayout>
+
+        <!-- DIA SELECCIONADO -->
+        <TextView
+            android:id="@+id/txtDiaSeleccionado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:text="Selecciona un día del calendario"
+            android:textColor="@color/azul_principal"
+            android:textSize="19sp"
+            android:fontFamily="sans-serif-black" />
+
+        <!-- ACTIVIDADES DEL DIA -->
+        <TextView
+            android:id="@+id/txtActividadesDia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:padding="15dp"
+            android:background="@color/tarjeta"
+            android:text="Aquí aparecerán las actividades del día seleccionado."
+            android:textSize="16sp"
+            android:textColor="@color/azul_principal"
+            android:lineSpacingExtra="8dp" />
+
+        <!-- VER ACTIVIDADES -->
+        <Button
+            android:id="@+id/btnVerActividades"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:backgroundTint="@color/azul_principal"
+            android:text="Ver actividades del día"
+            android:textColor="@color/white" />
+
+        <!-- VOLVER AL INICIO -->
+        <Button
+            android:id="@+id/btnVolverInicio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="@color/turquesa"
+            android:text="Volver al inicio"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -11,16 +11,68 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Planify_Day">
+
+        <!-- PANTALLA PRINCIPAL DE INICIO DE SESION -->
         <activity
-            android:name=".MainActivity"
+            android:name=".Inicio_sesion"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
+        <!-- REGISTRO -->
+        <activity
+            android:name=".Registrarse"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- PANEL PRINCIPAL -->
+        <activity
+            android:name=".controller.Controller_calendario"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- CALENDARIO -->
+        <activity
+            android:name=".controller.Calendary"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ACTIVIDADES DEL DIA -->
+        <activity
+            android:name=".controller.Actividades_dia"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- NUEVA ACTIVIDAD -->
+        <activity
+            android:name=".controller.Nueva_actividad"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- TAREAS -->
+        <activity
+            android:name=".Tareas"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- PERFIL -->
+        <activity
+            android:name=".Perfil"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- MAIN ACTIVITY -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>
