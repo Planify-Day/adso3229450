@@ -7,8 +7,8 @@ import android.database.sqlite.SQLiteDatabase;
 
 public class Manager {
 
-    Conexion conexionDb;
-    SQLiteDatabase db;
+    private Conexion conexionDb;
+    private SQLiteDatabase db;
 
     public Manager(Context context) {
         conexionDb = new Conexion(context);
@@ -38,9 +38,7 @@ public class Manager {
         values.put("MOMENTO", actividad.getMomento());
         values.put("ESTADO", actividad.getEstado());
 
-        long resultado = db.insert("ACTIVIDAD", null, values);
-
-        return resultado;
+        return db.insert("ACTIVIDAD", null, values);
     }
 
     // CONSULTAR ACTIVIDADES POR FECHA
@@ -48,12 +46,10 @@ public class Manager {
 
         openBdRead();
 
-        Cursor resultado = db.rawQuery(
+        return db.rawQuery(
                 "SELECT * FROM ACTIVIDAD WHERE FECHA = ? ORDER BY HORA ASC",
                 new String[]{fecha}
         );
-
-        return resultado;
     }
 
     // CONSULTAR TODAS LAS ACTIVIDADES
@@ -61,12 +57,10 @@ public class Manager {
 
         openBdRead();
 
-        Cursor resultado = db.rawQuery(
+        return db.rawQuery(
                 "SELECT * FROM ACTIVIDAD",
                 null
         );
-
-        return resultado;
     }
 
     // ACTUALIZAR ESTADO DE UNA ACTIVIDAD
@@ -75,17 +69,14 @@ public class Manager {
         openBdWrite();
 
         ContentValues values = new ContentValues();
-
         values.put("ESTADO", estado);
 
-        int resultado = db.update(
+        return db.update(
                 "ACTIVIDAD",
                 values,
                 "CODIGO = ?",
                 new String[]{String.valueOf(codigo)}
         );
-
-        return resultado;
     }
 
     // CONTAR ACTIVIDADES POR ESTADO
@@ -157,13 +148,11 @@ public class Manager {
 
         openBdWrite();
 
-        int resultado = db.delete(
+        return db.delete(
                 "ACTIVIDAD",
                 "CODIGO = ?",
                 new String[]{String.valueOf(codigo)}
         );
-
-        return resultado;
     }
 
     // INSERTAR UN USUARIO
@@ -187,14 +176,12 @@ public class Manager {
 
         openBdRead();
 
-        Cursor resultado = db.rawQuery(
+        return db.rawQuery(
                 "SELECT NOMBRE FROM USUARIO " +
-                        "WHERE (CORREO = ? OR USUARIO = ?) " +
+                        "WHERE (LOWER(TRIM(CORREO)) = LOWER(TRIM(?)) " +
+                        "OR LOWER(TRIM(USUARIO)) = LOWER(TRIM(?))) " +
                         "AND CONTRASENA = ?",
                 new String[]{usuario, usuario, contrasena}
         );
-
-        return resultado;
     }
-
 }

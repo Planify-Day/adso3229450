@@ -24,6 +24,7 @@ public class Registrarse extends AppCompatActivity {
 
         manager = new Manager(this);
 
+        // BOTON REGISTRAR
         binding.btnRegistrar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -32,8 +33,10 @@ public class Registrarse extends AppCompatActivity {
                 String correo = binding.edtCorreo.getText().toString().trim();
                 String usuario = binding.edtUsuario.getText().toString().trim();
                 String contrasena = binding.edtContrasena.getText().toString().trim();
-                String confirmarContrasena = binding.edtConfirmarContrasena.getText().toString().trim();
+                String confirmarContrasena = binding.edtConfirmarContrasena
+                        .getText().toString().trim();
 
+                // VALIDAR CAMPOS VACIOS
                 if (nombre.isEmpty() || correo.isEmpty() || usuario.isEmpty()
                         || contrasena.isEmpty() || confirmarContrasena.isEmpty()) {
 
@@ -41,6 +44,7 @@ public class Registrarse extends AppCompatActivity {
                             "Complete todos los campos",
                             Toast.LENGTH_SHORT).show();
 
+                    // VALIDAR CONTRASEÑAS
                 } else if (!contrasena.equals(confirmarContrasena)) {
 
                     Toast.makeText(Registrarse.this,
@@ -49,8 +53,12 @@ public class Registrarse extends AppCompatActivity {
 
                 } else {
 
+                    // GUARDAR USUARIO EN LA BASE DE DATOS
                     long resultado = manager.insertarUsuario(
-                            nombre, correo, usuario, contrasena
+                            nombre,
+                            correo,
+                            usuario,
+                            contrasena
                     );
 
                     if (resultado != -1) {
@@ -59,6 +67,7 @@ public class Registrarse extends AppCompatActivity {
                                 "Registro exitoso",
                                 Toast.LENGTH_SHORT).show();
 
+                        // IR AL INICIO DE SESION
                         Intent irSiguiente = new Intent(
                                 Registrarse.this,
                                 Inicio_sesion.class
@@ -77,6 +86,7 @@ public class Registrarse extends AppCompatActivity {
             }
         });
 
+        // IR A INICIAR SESION
         binding.txtIniciarSesion.setOnClickListener(v -> {
 
             Intent irSiguiente = new Intent(

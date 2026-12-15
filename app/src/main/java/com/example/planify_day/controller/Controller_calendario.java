@@ -39,14 +39,17 @@ public class Controller_calendario extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
 
         binding = ActivityControllerCalendarioBinding.inflate(
-                getLayoutInflater());
+                getLayoutInflater()
+        );
 
         setContentView(binding.getRoot());
 
+        // CONFIGURAR ESPACIOS DE LA PANTALLA
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
 
             Insets systemBars = insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars());
+                    WindowInsetsCompat.Type.systemBars()
+            );
 
             v.setPadding(
                     systemBars.left,
@@ -67,11 +70,15 @@ public class Controller_calendario extends AppCompatActivity {
         // MOSTRAR NOMBRE DEL USUARIO
         String nombreUsuario = getIntent().getStringExtra("nombreUsuario");
 
-        if (nombreUsuario == null || nombreUsuario.isEmpty()) {
-            nombreUsuario = "Usuario";
+        if (nombreUsuario != null) {
+            nombreUsuario = nombreUsuario.trim();
         }
 
-        binding.txtSaludo.setText("¡Hola, " + nombreUsuario + "!");
+        if (nombreUsuario == null || nombreUsuario.isEmpty()) {
+            binding.txtSaludo.setText("¡Hola!");
+        } else {
+            binding.txtSaludo.setText("¡Hola, " + nombreUsuario + "!");
+        }
 
         // ABRIR CALENDARIO
         binding.btnAbrirCalendario.setOnClickListener(v -> {
@@ -111,6 +118,7 @@ public class Controller_calendario extends AppCompatActivity {
         }
     }
 
+    // OBTENER FECHA ACTUAL
     private void obtenerFechaHoy() {
 
         Calendar calendario = Calendar.getInstance();
@@ -136,10 +144,12 @@ public class Controller_calendario extends AppCompatActivity {
         int pendientes = manager.contarPendientesHoy(fechaHoy);
 
         binding.txtCompletadas.setText(
-                String.valueOf(completadas));
+                String.valueOf(completadas)
+        );
 
         binding.txtPendientes.setText(
-                String.valueOf(pendientes));
+                String.valueOf(pendientes)
+        );
 
         binding.txtSubtituloResumen.setText(
                 "Tienes " + pendientes
@@ -172,7 +182,7 @@ public class Controller_calendario extends AppCompatActivity {
                 CheckBox checkBox = new CheckBox(this);
 
                 checkBox.setText(hora + " - " + nombre);
-                checkBox.setTextColor(Color.parseColor("#713B58"));
+                checkBox.setTextColor(Color.parseColor("#183B4E"));
                 checkBox.setTextSize(15);
                 checkBox.setPadding(8, 8, 8, 8);
 
@@ -186,7 +196,8 @@ public class Controller_calendario extends AppCompatActivity {
                     codigoProximaActividad = codigo;
 
                     binding.txtHorarioProxima.setText(
-                            "Próxima actividad · " + hora);
+                            "Próxima actividad · " + hora
+                    );
 
                     binding.txtProximaActividad.setText(nombre);
                 }
@@ -206,7 +217,8 @@ public class Controller_calendario extends AppCompatActivity {
                             manager.actualizarEstado(codigo, nuevoEstado);
 
                             cargarInformacion();
-                        });
+                        }
+                );
 
                 // AGREGAR CHECKBOX A LA AGENDA
                 LinearLayout.LayoutParams parametros =
@@ -218,7 +230,9 @@ public class Controller_calendario extends AppCompatActivity {
                 parametros.bottomMargin = 8;
 
                 binding.contenedorAgenda.addView(
-                        checkBox, parametros);
+                        checkBox,
+                        parametros
+                );
 
             } while (resultado.moveToNext());
 
@@ -231,7 +245,7 @@ public class Controller_calendario extends AppCompatActivity {
                     "No tienes actividades programadas para hoy."
             );
 
-            mensaje.setTextColor(Color.parseColor("#8B7180"));
+            mensaje.setTextColor(Color.parseColor("#607D83"));
             mensaje.setTextSize(15);
             mensaje.setPadding(8, 12, 8, 12);
 
@@ -246,7 +260,8 @@ public class Controller_calendario extends AppCompatActivity {
             binding.txtHorarioProxima.setText("Próxima actividad");
 
             binding.txtProximaActividad.setText(
-                    "No tienes actividades pendientes");
+                    "No tienes actividades pendientes"
+            );
 
             binding.btnMarcarProxima.setEnabled(false);
 
