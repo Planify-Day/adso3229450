@@ -13,4 +13,7 @@
     <color name="tarjeta">#B8DCDC</color>
     <color name="texto_secundario">#607D83</color>
 
+    <!-- COLOR UTILIZADO EN LA INTERFAZ DE JUANMA -->
+    <color name="nnn">#1E293B</color>
+
 </resources>

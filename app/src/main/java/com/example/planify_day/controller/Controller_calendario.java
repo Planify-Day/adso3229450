@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -15,6 +14,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.planify_day.Perfil;
+import com.example.planify_day.Tareas;
 import com.example.planify_day.databinding.ActivityControllerCalendarioBinding;
 import com.example.planify_day.model.Manager;
 
@@ -86,6 +87,28 @@ public class Controller_calendario extends AppCompatActivity {
             Intent intent = new Intent(
                     Controller_calendario.this,
                     Calendary.class
+            );
+
+            startActivity(intent);
+        });
+
+        // ABRIR TAREAS
+        binding.btnAbrirTareas.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    Controller_calendario.this,
+                    Tareas.class
+            );
+
+            startActivity(intent);
+        });
+
+        // ABRIR PERFIL
+        binding.btnAbrirPerfil.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    Controller_calendario.this,
+                    Perfil.class
             );
 
             startActivity(intent);

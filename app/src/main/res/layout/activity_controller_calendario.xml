@@ -3,10 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
     android:background="@color/fondo"
-    android:padding="10dp"
-    android:gravity="center_horizontal"
+    android:fillViewport="true"
     tools:context=".controller.Controller_calendario">
 
     <LinearLayout
@@ -183,14 +181,49 @@
             android:layout_marginTop="14dp"
             android:orientation="vertical" />
 
-        <!-- BOTON CALENDARIO -->
+        <!-- NAVEGACION -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="12dp"
+            android:text="Explora Planify Day"
+            android:textColor="@color/azul_principal"
+            android:textSize="21sp"
+            android:fontFamily="sans-serif-black" />
+
+        <!-- CALENDARIO -->
         <Button
             android:id="@+id/btnAbrirCalendario"
             android:layout_width="match_parent"
             android:layout_height="54dp"
-            android:layout_marginTop="25dp"
+            android:layout_marginTop="5dp"
             android:backgroundTint="@color/turquesa"
             android:text="Ver mi calendario"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- TAREAS -->
+        <Button
+            android:id="@+id/btnAbrirTareas"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/azul_secundario"
+            android:text="Mis tareas"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- PERFIL -->
+        <Button
+            android:id="@+id/btnAbrirPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/azul_principal"
+            android:text="Mi perfil"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold" />

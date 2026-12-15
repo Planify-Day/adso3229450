@@ -5,6 +5,9 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Manager {
 
     private Conexion conexionDb;
@@ -23,6 +26,15 @@ public class Manager {
     public void openBdRead() {
         db = conexionDb.getReadableDatabase();
     }
+
+    // METODO COMPATIBLE CON EL CODIGO DE JUANMA
+    public void openBWrite() {
+        openBdWrite();
+    }
+
+    // ==========================================
+    // FUNCIONES DE ACTIVIDADES - VERONICA
+    // ==========================================
 
     // INSERTAR UNA ACTIVIDAD
     public long insertActividad(Actividad actividad) {
@@ -155,6 +167,10 @@ public class Manager {
         );
     }
 
+    // ==========================================
+    // FUNCIONES DE USUARIOS - VERONICA
+    // ==========================================
+
     // INSERTAR UN USUARIO
     public long insertarUsuario(String nombre, String correo,
                                 String usuario, String contrasena) {
@@ -183,5 +199,180 @@ public class Manager {
                         "AND CONTRASENA = ?",
                 new String[]{usuario, usuario, contrasena}
         );
+    }
+
+    // ==========================================
+    // FUNCIONES DE TAREAS - JUANMA
+    // ==========================================
+
+    // INSERTAR UNA TAREA
+    public long insertarTarea(Tarea tarea) {
+
+        openBdWrite();
+
+        ContentValues values = new ContentValues();
+
+        values.put("NOMBRE", tarea.getNombre());
+        values.put("PRIORIDAD", tarea.getPrioridad());
+        values.put("COMPLETADA", tarea.getCompletada());
+
+        return db.insert("TAREA", null, values);
+    }
+
+    // OBTENER TODAS LAS TAREAS
+    public List<Tarea> obtenerTareas() {
+
+        List<Tarea> lista = new ArrayList<>();
+
+        openBdRead();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM TAREA ORDER BY ID DESC",
+                null
+        );
+
+        if (cursor.moveToFirst()) {
+
+            do {
+
+                Tarea tarea = new Tarea();
+
+                tarea.setId(cursor.getInt(0));
+                tarea.setNombre(cursor.getString(1));
+                tarea.setPrioridad(cursor.getString(2));
+                tarea.setCompletada(cursor.getInt(3));
+
+                lista.add(tarea);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+
+        return lista;
+    }
+
+    // OBTENER TAREAS POR ESTADO
+    public List<Tarea> obtenerTareasPorEstado(int completada) {
+
+        List<Tarea> lista = new ArrayList<>();
+
+        openBdRead();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM TAREA WHERE COMPLETADA = ? ORDER BY ID DESC",
+                new String[]{String.valueOf(completada)}
+        );
+
+        if (cursor.moveToFirst()) {
+
+            do {
+
+                Tarea tarea = new Tarea();
+
+                tarea.setId(cursor.getInt(0));
+                tarea.setNombre(cursor.getString(1));
+                tarea.setPrioridad(cursor.getString(2));
+                tarea.setCompletada(cursor.getInt(3));
+
+                lista.add(tarea);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+
+        return lista;
+    }
+
+    // ACTUALIZAR ESTADO DE UNA TAREA
+    public int actualizarEstadoTarea(int id, int completada) {
+
+        openBdWrite();
+
+        ContentValues values = new ContentValues();
+        values.put("COMPLETADA", completada);
+
+        return db.update(
+                "TAREA",
+                values,
+                "ID = ?",
+                new String[]{String.valueOf(id)}
+        );
+    }
+
+    // ==========================================
+    // FUNCIONES DE PERFIL - JUANMA
+    // ==========================================
+
+    // GUARDAR O ACTUALIZAR PERFIL
+    public long guardarPerfil(PerfilModel perfil) {
+
+        openBdWrite();
+
+        ContentValues values = new ContentValues();
+
+        values.put("ID", 1);
+        values.put("NOMBRE", perfil.getNombre());
+        values.put("CORREO", perfil.getCorreo());
+        values.put("NOTIFICACIONES", perfil.getNotificaciones());
+        values.put("TEMA_OSCURO", perfil.getTemaOscuro());
+
+        Cursor cursor = db.rawQuery(
+                "SELECT ID FROM PERFIL WHERE ID = 1",
+                null
+        );
+
+        long resultado;
+
+        if (cursor.moveToFirst()) {
+
+            resultado = db.update(
+                    "PERFIL",
+                    values,
+                    "ID = ?",
+                    new String[]{"1"}
+            );
+
+        } else {
+
+            resultado = db.insert(
+                    "PERFIL",
+                    null,
+                    values
+            );
+        }
+
+        cursor.close();
+
+        return resultado;
+    }
+
+    // OBTENER PERFIL
+    public PerfilModel obtenerPerfil() {
+
+        openBdRead();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT NOMBRE, CORREO, NOTIFICACIONES, TEMA_OSCURO " +
+                        "FROM PERFIL WHERE ID = 1",
+                null
+        );
+
+        PerfilModel perfil = null;
+
+        if (cursor.moveToFirst()) {
+
+            perfil = new PerfilModel(
+                    cursor.getString(0),
+                    cursor.getString(1),
+                    cursor.getInt(2),
+                    cursor.getInt(3)
+            );
+        }
+
+        cursor.close();
+
+        return perfil;
     }
 }
